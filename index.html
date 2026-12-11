@@ -239,6 +239,12 @@ footer .fine a{color:var(--on-dark-soft);text-decoration:underline}
  .ctab{padding:var(--s6) var(--s5)}
 }
 @media(prefers-reduced-motion:reduce){.sg,.mini i b{transition:none}}
+.shot{margin:var(--s4) 0 0}.shot .frm{border:1px solid var(--hair);border-radius:var(--r-lg);overflow:hidden;background:var(--canvas)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{margin-top:var(--s2);font-size:13px;line-height:1.5;color:var(--muted)}.shot figcaption a{color:var(--link)}
+.shot.sm{max-width:560px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--s4);align-items:start;margin-top:var(--s4)}.shots .shot{margin:0}
+.shot+p,.shots+p{margin-top:var(--s4)}
 </style>
 </head>
 <body>
@@ -334,7 +340,8 @@ footer .fine a{color:var(--on-dark-soft);text-decoration:underline}
  <h2>Unsloth Desktop 설치</h2>
  <p class="lead">Unsloth Desktop은 모델 구동, 이미지·영상·음성 생성, 도구 호출, MCP, 외부 에이전트 연결을 한 앱에 담은 오픈소스 앱입니다. 현재 베타 단계이며 Windows 10·11(64비트)을 지원합니다. 아래 절차는 모두 앱 화면에서 진행합니다.</p>
  <div class="steps">
-  <div class="step"><h3>앱 설치</h3><p><a href="https://unsloth.ai/download/windows">unsloth.ai/download/windows</a>에서 .exe 설치 파일을 받아 실행하고, 설치 마법사의 안내에 따라 진행하십시오. 앱을 처음 열면 GPU를 자동으로 감지하고 필요한 구성 요소를 설치하므로, 끝날 때까지 기다리십시오.</p></div>
+  <div class="step"><h3>앱 설치</h3><p><a href="https://unsloth.ai/download/windows">unsloth.ai/download/windows</a>에서 .exe 설치 파일을 받아 실행하고, 설치 마법사의 안내에 따라 진행하십시오. 앱을 처음 열면 GPU를 자동으로 감지하고 필요한 구성 요소를 설치하므로, 끝날 때까지 기다리십시오.</p>
+   <figure class="shot"><div class="frm"><img src="img/app-ready.webp" width="1600" height="1000" alt="Unsloth Desktop을 처음 실행한 화면. 가운데에 입력창이 있고, 도구 메뉴에 Add photos &amp; files, Web search, Code, Deep research, Chat with Files, MCP, Projects 항목이 열려 있습니다." loading="lazy"></div><figcaption>준비가 끝나면 채팅 화면이 열립니다. 문서의 화면은 macOS에서 찍은 것이며, Windows에서도 앱 구성은 같습니다. 출처: <a href="https://unsloth.ai/docs/get-started/install/windows-installation">Unsloth 공식 문서</a></figcaption></figure></div>
   <div class="step"><h3>저장 공간 확보</h3><p>LLM에 20~60GB, 이미지 모델에 10~20GB, 영상 모델에 수십 GB가 필요합니다. NVMe SSD에 200GB 이상 비워 두기를 권장합니다 <span class="badge est">추정</span>. 받은 모델은 <code>C:\Users\&lt;사용자&gt;\.cache\huggingface\hub\</code>에 저장됩니다.</p>
    <p>C 드라이브가 부족하면 시작 메뉴에서 "환경 변수"를 검색해 <b>계정의 환경 변수 편집</b>을 열고, <b>새로 만들기</b>로 이름 <code>HF_HOME</code>, 값 <code>D:\huggingface</code>를 추가한 뒤 앱을 다시 실행하십시오.</p></div>
   <div class="step wide"><h3>GPU 드라이버 확인</h3>
@@ -346,8 +353,10 @@ footer .fine a{color:var(--on-dark-soft);text-decoration:underline}
    <div class="drv" data-d="apu" hidden><p>Ryzen AI Max는 CPU와 GPU가 메모리 하나를 나눠 씁니다. GPU가 쓸 몫을 미리 정해야 큰 모델이 GPU에 올라갑니다.</p>
     <ul><li>AMD Software: Adrenalin Edition(26.10.1 이상) → 성능 → 튜닝 → 시스템 → Variable Graphics Memory를 Custom으로 바꾸십시오.</li><li>128GB 구성은 96GB, 192GB 구성은 160GB까지 GPU에 줄 수 있습니다. 일부 휴대용 128GB 제품은 64GB로 제한됩니다.</li><li>설정은 재시동한 뒤에 적용됩니다.</li><li>XDNA 2 NPU도 쓸 수 있습니다. Model hub 필터에서 NPU를 고르고 Enable NPU를 누른 뒤 NPU용 모델을 받으십시오.</li></ul></div>
   </div>
-  <div class="step"><h3>모델 받기</h3><p>화면 위쪽의 <b>Select model</b>을 누르거나 <b>Model hub</b> 탭을 여십시오. 검색창에 <b id="gName">Qwen4-35B-A3B</b>를 입력하고 GGUF 버전을 고른 뒤, 양자화 목록에서 <b id="gQ">UD-Q4_K_XL</b>을 골라 내려받습니다. 권장 양자화는 위 메모리 분할에서 고른 구성에 따라 바뀝니다.</p></div>
-  <div class="step"><h3>모델 불러오기와 컨텍스트 설정</h3><p>내려받은 모델을 Select model에서 골라 불러오십시오. 화면 오른쪽 패널에서 <b>Context length</b>를 <b id="gC">131072</b>로 바꾸고, 패널 아래쪽에서 모델을 다시 불러오면 적용됩니다. 기본값은 약 4K 토큰이어서 에이전트로 쓰기에는 짧습니다.</p></div>
+  <div class="step"><h3>모델 받기</h3><p>화면 위쪽의 <b>Select model</b>을 누르거나 <b>Model hub</b> 탭을 여십시오. 검색창에 <b id="gName">Qwen4-35B-A3B</b>를 입력하고 GGUF 버전을 고른 뒤, 양자화 목록에서 <b id="gQ">UD-Q4_K_XL</b>을 골라 내려받습니다. 권장 양자화는 위 메모리 분할에서 고른 구성에 따라 바뀝니다.</p>
+   <figure class="shot"><div class="frm"><img src="img/model-hub.webp" width="1600" height="900" alt="Model hub 화면. 위쪽에 Discover와 On Device 탭, 모델 검색창이 있고, 고른 모델의 양자화 버전, 용량, 라이선스가 오른쪽에 표시됩니다." loading="lazy"></div><figcaption>Model hub: Discover 탭에서 검색하고, 받은 모델은 On Device 탭에 모입니다. 출처: <a href="https://unsloth.ai/docs/get-started/install/windows-installation">Unsloth 공식 문서</a></figcaption></figure></div>
+  <div class="step"><h3>모델 불러오기와 컨텍스트 설정</h3><p>내려받은 모델을 Select model에서 골라 불러오십시오. 화면 오른쪽 패널에서 <b>Context length</b>를 <b id="gC">131072</b>로 바꾸고, 패널 아래쪽에서 모델을 다시 불러오면 적용됩니다. 기본값은 약 4K 토큰이어서 에이전트로 쓰기에는 짧습니다.</p>
+   <figure class="shot sm"><div class="frm"><img src="img/select-model.webp" width="370" height="245" alt="채팅 화면 왼쪽 위의 Select model 목록. Hub models와 Fine-tuned 탭, 검색창, Downloaded와 Recommended 목록이 보입니다." loading="lazy"></div><figcaption>Select model 목록: 받은 모델은 Downloaded에 표시됩니다. 출처: <a href="https://unsloth.ai/docs/basics/api">Unsloth 공식 문서</a></figcaption></figure></div>
   <details class="step wide adv"><summary>명령어로 설치하기 (선택)</summary><p>브라우저에서 쓰는 Studio 버전을 PowerShell로 설치할 수도 있습니다. 같은 명령으로 업데이트도 됩니다.</p>
    <div class="code"><pre><code>irm https://unsloth.ai/install.ps1 | iex
 # 또는
@@ -391,9 +400,10 @@ unsloth studio      # 브라우저에서 http://localhost:8888</code></pre></div
   <ol class="gui">
    <li>왼쪽 아래 아바타를 눌러 <b>Settings</b>를 엽니다.</li>
    <li><b>API</b>(지구본 아이콘)를 고릅니다.</li>
-   <li>키 이름을 입력하고, 필요하면 만료일을 정한 뒤 <b>Create</b>를 누릅니다.</li>
+   <li><b>Token name</b>에 키 이름을 입력하고, 만료 기간(<b>Never</b>, 7d, 30d, 90d)을 고른 뒤 <b>Create token</b>을 누릅니다.</li>
    <li>표시된 키(<code>sk-unsloth-...</code>)를 복사해 안전한 곳에 보관하십시오. 앱은 키를 다시 보여 주지 않습니다.</li>
   </ol>
+  <figure class="shot sm"><div class="frm"><img src="img/api-key.webp" width="988" height="841" alt="Settings의 API 화면. 왼쪽 메뉴에 API가 선택되어 있고, 오른쪽에 Token name 입력칸, 만료 기간 버튼, Create token 버튼, 발급된 키 목록, Remote access 카드가 보입니다." loading="lazy"></div><figcaption>Settings → API 화면. Access tokens 목록에서 발급한 키와 만료일을 확인합니다. 출처: <a href="https://unsloth.ai/docs/basics/api">Unsloth 공식 문서</a></figcaption></figure>
   <p>다른 프로그램에는 주소 <code>http://localhost:8888/v1</code>, API 키, 모델 ID를 입력합니다. 모델 ID는 불러온 모델의 이름입니다.</p>
   <details class="adv"><summary>명령어로 확인하기 (선택)</summary>
   <div class="code"><pre><code>$env:UNSLOTH_API_KEY = "sk-unsloth-..."
@@ -416,7 +426,14 @@ Invoke-RestMethod http://localhost:8888/v1/chat/completions `
    <div><code>/v1/videos</code><span>영상 생성 작업, 상태 조회, 내려받기</span></div>
    <div><code>/v1/audio/speech</code><span>음성 합성 (전사와 번역도 지원)</span></div>
   </div>
-  <p style="margin-top:24px">같은 네트워크의 다른 기기에서 쓰려면 Settings의 <b>LAN access</b> 카드에서 <b>Start</b>를 누르십시오. Windows Defender 방화벽이 접근 허용을 물으면 개인 네트워크에만 체크하십시오 <span class="badge est">추정</span>. 외부에서 쓰려면 원격 접속(Cloudflare HTTPS 주소)을 켜고, 강한 비밀번호를 쓰십시오.</p>
+  <h3 style="margin-top:32px">다른 기기에서 접속</h3>
+  <ol class="gui">
+   <li><b>Settings → API → Remote &amp; LAN</b>을 엽니다.</li>
+   <li>같은 네트워크의 기기에서 쓰려면 <b>LAN access</b> 카드의 <b>Start</b>를 누릅니다. 상태가 <b>Online</b>이 되면 표시된 주소(예: <code>http://192.168.1.42:8888</code>)로 접속합니다. Windows Defender 방화벽이 접근 허용을 물으면 개인 네트워크에만 체크하십시오 <span class="badge est">추정</span>.</li>
+   <li>외부에서 쓰려면 <b>Remote access</b> 카드의 <b>Start</b>를 누릅니다. Cloudflare 임시 HTTPS 주소가 열리며, <b>Change password</b>로 비밀번호를 강하게 바꾸십시오.</li>
+  </ol>
+  <p>LAN 연결은 암호화되지 않으며, API 키를 가진 사람은 PC에서 코드 실행 도구를 쓸 수 있습니다. 직접 관리하지 않는 네트워크에서는 LAN access를 켜지 마십시오.</p>
+  <figure class="shot"><div class="frm"><img src="img/remote-lan.webp" width="1039" height="762" alt="Remote &amp; LAN 설정 화면. Remote access 카드와 LAN access 카드에 각각 Start 버튼이 있고, Change password 버튼과 Start automatically 스위치가 보입니다." loading="lazy"></div><figcaption>Settings → API → Remote &amp; LAN 화면. 출처: <a href="https://unsloth.ai/docs/basics/lan">Unsloth 공식 문서</a></figcaption></figure>
  </div>
 </div></section>
 
@@ -431,6 +448,7 @@ Invoke-RestMethod http://localhost:8888/v1/chat/completions `
    <li>쓸 에이전트를 고르면 앱이 모델, 컨텍스트 설정을 채운 실행 명령을 만들어 줍니다.</li>
    <li>명령을 복사해, 작업할 폴더에서 연 PowerShell(폴더 빈 곳에서 마우스 오른쪽 → 터미널에서 열기)에 붙여 넣고 Enter를 누릅니다.</li>
   </ol>
+  <figure class="shot"><div class="frm"><img src="img/claude-code.webp" width="1200" height="862" alt="터미널에서 실행된 Claude Code 화면. 상단 상자에 unsloth/gemma-4-E2B-it-GGUF 모델 이름이 표시되고, hello 입력에 대한 응답이 보입니다." loading="lazy"></div><figcaption>실행 명령을 붙여 넣으면 외부 에이전트가 Unsloth에 불러온 모델로 시작됩니다. 예시는 Claude Code이며, 상단에 모델 이름이 표시됩니다. 출처: <a href="https://unsloth.ai/docs/basics/claude-code">Unsloth 공식 문서</a></figcaption></figure>
   <p>에이전트는 기존 설정을 바꾸지 않는 별도 환경에서 실행됩니다. 아래에서 용도를 고르면 앱이 만들어 주는 명령과 같은 형태로 보여 드립니다.</p>
   <div class="cards" id="agents" role="group" aria-label="용도"></div>
   <div class="code"><pre><code id="agCmd"></code></pre></div>
@@ -459,11 +477,19 @@ Invoke-RestMethod http://localhost:8888/v1/chat/completions `
  <h2>이미지·영상 생성</h2>
  <p class="lead">이미지와 영상은 앱의 Images, Video 화면에서 바로 만들 수 있습니다. 에이전트가 대화 중에 이미지·영상을 만들게 하려면 MCP 서버 unsloth-media-mcp를 추가로 연결합니다.</p>
  <div class="steps">
-  <div class="step"><h3>앱에서 직접 만들기</h3><p><b>Images</b> 또는 <b>Video</b> 화면에서 쓸 모델(예: FLUX.2 Klein 4B, Wan 2.2)을 내려받고, 프롬프트를 입력해 생성하십시오. 이미지 변환, 부분 수정, 확장, 업스케일도 같은 화면에서 합니다.</p>
-   <p>Settings → API에서 <b>Switch image and video model by request</b>를 켜 두면, 요청이 들어올 때 필요한 모델만 올리므로 VRAM을 아낄 수 있습니다.</p></div>
-  <div class="step"><h3>에이전트에 MCP 도구 추가</h3><p>도구 막대의 <b>MCP</b> → <b>Add custom MCP</b>를 누르고 다음과 같이 입력하십시오.</p>
+  <div class="step wide"><h3>앱에서 직접 만들기</h3>
+   <ol class="gui">
+    <li>왼쪽 사이드바에서 <b>Images</b>를 엽니다. <b>Create</b> 화면이 먼저 열립니다.</li>
+    <li>위쪽의 <b>Select image model</b>을 눌러 쓸 모델(예: FLUX.2 Klein 4B)을 검색하고 내려받습니다. GGUF 버전은 기기에 맞는 크기에 <b>recommended</b>가, 느리거나 메모리에 맞지 않을 크기에 <b>TIGHT</b> 또는 <b>OOM</b>이 표시됩니다.</li>
+    <li>프롬프트를 입력하고 <b>Generate</b>를 누릅니다. 해상도, Steps, Guidance, Seed는 왼쪽 패널에서 바꾸며, 처음에는 모델의 기본값을 그대로 쓰십시오. 결과는 갤러리에 저장됩니다.</li>
+    <li>영상은 Images 화면 오른쪽 위의 <b>Video</b>를 눌러 별도 화면에서 만듭니다. <b>Select video model</b>에서 Wan 2.2를 고르고 같은 방식으로 생성합니다.</li>
+   </ol>
+   <p>이미지 변환(Transform), 부분 수정(Inpaint), 확장(Extend), 업스케일(Upscale)도 Images 화면에서 합니다. Settings → API에서 <b>Switch image and video model by request</b>를 켜 두면, 요청이 들어올 때 필요한 모델만 올리므로 VRAM을 아낄 수 있습니다.</p>
+   <div class="shots"><figure class="shot"><div class="frm"><img src="img/images-create.webp" width="1600" height="1000" alt="Images의 Create 화면. 왼쪽 패널에 프롬프트, 화면 비율, 해상도, Steps, Guidance, Seed 설정과 Generate 버튼이 있습니다." loading="lazy"></div><figcaption>Images → Create 화면(모델을 고르기 전). 출처: <a href="https://unsloth.ai/docs/basics/diffusion-image">Unsloth 공식 문서</a></figcaption></figure><figure class="shot"><div class="frm"><img src="img/images-picker.webp" width="1050" height="712" alt="Select image model 검색 결과. Recommended 탭에 FLUX.3 Image Klein의 FP8, GGUF 버전 목록과 용량이 보입니다." loading="lazy"></div><figcaption>Select image model 검색 화면. 문서 예시는 FLUX.3 Image Klein입니다. 출처: <a href="https://unsloth.ai/docs/basics/diffusion-image">Unsloth 공식 문서</a></figcaption></figure><figure class="shot"><div class="frm"><img src="img/images-result.webp" width="1600" height="1000" alt="이미지 생성 결과 화면. 해안 절벽 위 등대 사진과 Recipe, Download 버튼이 보입니다." loading="lazy"></div><figcaption>생성 결과와 갤러리. 출처: <a href="https://unsloth.ai/docs/basics/diffusion-image">Unsloth 공식 문서</a></figcaption></figure><figure class="shot"><div class="frm"><img src="img/video-page.webp" width="1600" height="1000" alt="Video의 Create videos 화면. 왼쪽 패널에 프롬프트, 화면 비율, 해상도, Duration, Frame rate, Steps, Seed와 Generate 버튼이 있습니다." loading="lazy"></div><figcaption>Video → Create videos 화면. 프롬프트 칸의 문장은 문서의 예시입니다. 출처: <a href="https://unsloth.ai/docs/basics/diffusion-image">Unsloth 공식 문서</a></figcaption></figure></div></div>
+  <div class="step wide"><h3>에이전트에 MCP 도구 추가</h3><p>도구 막대의 <b>MCP</b> → <b>Add custom MCP</b>를 누르고 다음과 같이 입력하십시오.</p>
    <ul><li>Display name: <code>unsloth-media</code></li><li>URL: <code>http://127.0.0.1:7090/mcp</code></li></ul>
-   <p><b>Test connection</b>이 성공하면 <b>Add server</b>를 누릅니다. 목록에서 서버 스위치와 <b>Use MCP Servers</b> 스위치가 모두 켜져 있는지 확인하십시오. 결과물은 <code>%USERPROFILE%\UnslothMedia</code>에 저장됩니다.</p></div>
+   <p><b>Test connection</b>이 성공하면 <b>Add server</b>를 누릅니다. 목록에서 서버 스위치와 <b>Use MCP Servers</b> 스위치가 모두 켜져 있는지 확인하십시오. 결과물은 <code>%USERPROFILE%\UnslothMedia</code>에 저장됩니다.</p>
+   <div class="shots"><figure class="shot"><div class="frm"><img src="img/mcp-menu.webp" width="1400" height="605" alt="채팅 입력창 도구 막대의 MCP 메뉴. Context7, Exa, Hugging Face와 Add custom MCP 항목이 보입니다." loading="lazy"></div><figcaption>1. 도구 막대의 MCP → Add custom MCP. 출처: <a href="https://unsloth.ai/docs/basics/mcp">Unsloth 공식 문서</a></figcaption></figure><figure class="shot"><div class="frm"><img src="img/mcp-add-server.webp" width="1140" height="1070" alt="MCP Servers 창. Display name, URL, Use OAuth sign-in 스위치, Custom headers, Test connection과 Add server 버튼이 있습니다." loading="lazy"></div><figcaption>2. Display name과 URL을 넣고 Test connection, Add server. 문서 예시 서버는 Vercel입니다. 출처: <a href="https://unsloth.ai/docs/basics/mcp">Unsloth 공식 문서</a></figcaption></figure><figure class="shot"><div class="frm"><img src="img/mcp-server-added.webp" width="1140" height="600" alt="MCP Servers 목록에 서버가 추가되어 스위치가 켜진 화면." loading="lazy"></div><figcaption>3. 추가한 서버가 목록에 표시되고 스위치로 켜고 끕니다. 출처: <a href="https://unsloth.ai/docs/basics/mcp">Unsloth 공식 문서</a></figcaption></figure></div></div>
   <details class="step wide adv"><summary>MCP 서버 실행 방법 (명령어, 선택)</summary><p>위 URL로 연결하려면 서버가 먼저 실행 중이어야 합니다. Python 3.11 이상을 설치한 뒤 PowerShell에서 한 번 설치하고, 쓸 때마다 마지막 줄로 실행하십시오. 도구는 <code>generate_image</code>, <code>generate_video</code>, <code>video_status</code>, <code>list_models</code> 4개입니다.</p>
    <div class="code"><pre><code>py -m venv $HOME\.venvs\unsloth-media
 &amp; $HOME\.venvs\unsloth-media\Scripts\pip install "mcp&gt;=1.20" httpx
