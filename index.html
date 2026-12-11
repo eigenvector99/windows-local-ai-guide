@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Windows 로컬 AI 에이전트 가이드</title>
-<meta name="claude:search" content="Windows PC(NVIDIA GeForce·RTX PRO, AMD Radeon, Ryzen AI Max)에서 Unsloth Desktop으로 로컬 LLM, 이미지·영상 생성, 범용 에이전트를 구축하는 인터랙티브 가이드입니다. GPU와 시스템 RAM을 고르면 VRAM과 RAM에 나눠 올라가는 메모리 분할을 계산하고, Hugging Face에서 새 모델 목록을 불러와 추가하고, PowerShell 설치 명령을 복사하고, 용도별 에이전트 실행 명령을 고릅니다. 흰 바탕, 검은 버튼, 둥근 회색 카드를 쓴 설치 매뉴얼입니다.">
+<meta name="claude:search" content="Windows PC(NVIDIA GeForce·RTX PRO, AMD Radeon, Ryzen AI Max)에서 Unsloth Desktop으로 로컬 LLM, 이미지·영상 생성, 범용 에이전트를 구축하는 인터랙티브 가이드입니다. GPU와 시스템 RAM을 고르면 VRAM과 RAM에 나눠 올라가는 메모리 분할을 계산하고, Hugging Face에서 새 모델 목록을 불러와 추가하고, 앱 화면 기준 설치 절차를 따라가고, 용도별 에이전트 실행 명령을 고릅니다. 흰 바탕, 검은 버튼, 둥근 회색 카드를 쓴 설치 매뉴얼입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE 차분한 현대 SaaS 매뉴얼, 하십시오체
-   IDEA 흰 지면 위에 실제 PowerShell 창과 메모리 막대를 작은 제품 화면처럼 끼워 넣은 설치 안내
+   IDEA 흰 지면 위에 앱 창과 메모리 막대를 작은 제품 화면처럼 끼워 넣은 설치 안내
    COLOUR #fff 바탕, #f5f5f5 카드, #111 버튼·제목, 파랑 #3b82f6은 본문 링크에만, 어두운 면은 기준 구성 카드와 바닥글뿐
    TYPE 제목 Inter·Noto Sans KR 600 음수 자간, 본문 400, 코드 JetBrains Mono
    LAYOUT 64px 상단 바, 7:5 히어로, 96px 밴드, 흰색과 옅은 회색 밴드 교차, 모서리 8/12/16px */
@@ -164,6 +164,20 @@ pre{margin:0;background:var(--soft);border:1px solid var(--hair);border-radius:v
 .band.soft pre,.band:not(.soft) .step pre{background:var(--canvas)}
 pre code{background:none;padding:0;color:inherit;font-size:inherit;overflow-wrap:normal}
 .cp{position:absolute;top:var(--s2);right:var(--s2);height:30px;padding:0 var(--s3);font:600 12px/1 var(--ff);border:1px solid var(--hair);border-radius:var(--r-sm);background:var(--canvas);color:var(--ink);cursor:pointer}
+.appm{padding:var(--s4) var(--s5);background:var(--soft);border-bottom:1px solid var(--hair2);display:grid;gap:var(--s3)}
+.selr{display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap}
+.selr .sel{background:var(--canvas);border:1px solid var(--hair);border-radius:var(--r-md);padding:6px 12px;font:500 13px/1.3 var(--ff);color:var(--ink)}
+.selr .sel:after{content:" ▾";color:var(--muted)}
+.selr .tab{font:500 13px/1 var(--ff);color:var(--muted);padding:6px 10px;border-radius:var(--pill);background:var(--hair2)}
+.bub{margin:0;padding:var(--s2) var(--s3);border-radius:var(--r-lg);font-size:14px;line-height:1.5;max-width:90%}
+.bub.u{justify-self:end;background:var(--ink);color:#fff}
+.bub.a{background:var(--canvas);border:1px solid var(--hair);color:var(--body)}
+.bub b{color:var(--ink);font-weight:600}
+ol.gui{margin:0 0 var(--s4);padding-left:22px;max-width:70ch}ol.gui li{margin-bottom:var(--s2)}
+details.adv{border:1px solid var(--hair);border-radius:var(--r-lg);padding:var(--s4) var(--s5);margin-top:var(--s4)}
+details.step.adv{padding:var(--s5) var(--s6)}
+details.step.adv:before{display:none}
+details.adv summary{font-weight:600}
 .tabs{margin-bottom:var(--s5)}
 .drv{display:grid;gap:var(--s3)}
 /* 표 */
@@ -243,10 +257,12 @@ footer .fine a{color:var(--on-dark-soft);text-decoration:underline}
   <div class="ctas"><a class="btn pri" href="#install">설치 시작</a><a class="btn" href="#plan">메모리 분할</a></div>
  </div>
  <div class="mock" aria-label="선택한 구성 요약">
-  <div class="bar"><span>Windows PowerShell</span><span aria-hidden="true">–□×</span></div>
-  <pre><b>PS&gt;</b> irm https://unsloth.ai/install.ps1 | iex
-<b>PS&gt;</b> unsloth studio
-http://localhost:8888</pre>
+  <div class="bar"><span>Unsloth Desktop</span><span aria-hidden="true">–□×</span></div>
+  <div class="appm">
+   <div class="selr"><span class="sel" id="hSel">-</span><span class="tab">Model hub</span></div>
+   <p class="bub u">PC 사양에 맞는 모델을 골라 줘</p>
+   <p class="bub a">고른 구성에서는 <b id="hSel2">-</b>를 권장합니다. 오른쪽 패널에서 컨텍스트 길이를 <b id="hCtx">-</b>로 맞추십시오.</p>
+  </div>
   <dl>
    <dt>GPU</dt><dd id="hGpu">-</dd>
    <dt>시스템 RAM</dt><dd id="hRam">-</dd>
@@ -316,27 +332,28 @@ http://localhost:8888</pre>
 <section class="band" id="install"><div class="wrap">
  <span class="eyebrow">02 · 설치</span>
  <h2>Unsloth Desktop 설치</h2>
- <p class="lead">Unsloth Desktop은 모델 구동, 이미지·영상·음성 생성, 도구 호출, MCP, 외부 에이전트 연결을 한 앱에 담은 오픈소스 앱입니다. 현재 베타 단계이며 Windows 10·11(64비트)을 지원합니다.</p>
+ <p class="lead">Unsloth Desktop은 모델 구동, 이미지·영상·음성 생성, 도구 호출, MCP, 외부 에이전트 연결을 한 앱에 담은 오픈소스 앱입니다. 현재 베타 단계이며 Windows 10·11(64비트)을 지원합니다. 아래 절차는 모두 앱 화면에서 진행합니다.</p>
  <div class="steps">
-  <div class="step"><h3>데스크톱 앱 설치</h3><p><a href="https://unsloth.ai/download/windows">unsloth.ai/download/windows</a>에서 .exe 설치 파일을 받아 실행하십시오. 앱을 처음 열면 구성 요소 설치가 끝날 때까지 기다린 뒤, Select model 또는 Model hub에서 모델과 양자화 버전을 골라 내려받습니다.</p></div>
-  <div class="step"><h3>PowerShell 설치</h3><p>브라우저에서 쓰는 Studio 버전입니다. 같은 명령으로 업데이트도 됩니다.</p>
-   <div class="code"><pre><code>irm https://unsloth.ai/install.ps1 | iex
-# 또는
-winget install --id UnslothAI.Unsloth -e
-
-unsloth studio      # 브라우저에서 http://localhost:8888</code></pre></div></div>
+  <div class="step"><h3>앱 설치</h3><p><a href="https://unsloth.ai/download/windows">unsloth.ai/download/windows</a>에서 .exe 설치 파일을 받아 실행하고, 설치 마법사의 안내에 따라 진행하십시오. 앱을 처음 열면 GPU를 자동으로 감지하고 필요한 구성 요소를 설치하므로, 끝날 때까지 기다리십시오.</p></div>
+  <div class="step"><h3>저장 공간 확보</h3><p>LLM에 20~60GB, 이미지 모델에 10~20GB, 영상 모델에 수십 GB가 필요합니다. NVMe SSD에 200GB 이상 비워 두기를 권장합니다 <span class="badge est">추정</span>. 받은 모델은 <code>C:\Users\&lt;사용자&gt;\.cache\huggingface\hub\</code>에 저장됩니다.</p>
+   <p>C 드라이브가 부족하면 시작 메뉴에서 "환경 변수"를 검색해 <b>계정의 환경 변수 편집</b>을 열고, <b>새로 만들기</b>로 이름 <code>HF_HOME</code>, 값 <code>D:\huggingface</code>를 추가한 뒤 앱을 다시 실행하십시오.</p></div>
   <div class="step wide"><h3>GPU 드라이버 확인</h3>
    <div class="seg-group tabs" id="drvTabs" role="group" aria-label="드라이버 안내"><button data-t="nv" aria-pressed="true">NVIDIA</button><button data-t="amd" aria-pressed="false">AMD Radeon</button><button data-t="apu" aria-pressed="false">Ryzen AI Max</button></div>
-   <div class="drv" data-d="nv"><p>최신 Game Ready 또는 Studio 드라이버를 설치한 뒤 PowerShell에서 <code>nvidia-smi</code>를 실행하십시오. GPU 이름과 메모리 용량이 표시되면 준비된 것입니다. 표시되지 않으면 <a href="https://www.nvidia.com/en-us/drivers/">NVIDIA 드라이버</a>를 다시 설치하십시오.</p>
-    <div class="code"><pre><code>nvidia-smi</code></pre></div>
+   <div class="drv" data-d="nv"><p>NVIDIA App 또는 <a href="https://www.nvidia.com/en-us/drivers/">NVIDIA 드라이버 페이지</a>에서 최신 Game Ready 또는 Studio 드라이버를 설치하십시오. Unsloth 앱 왼쪽 아래 아바타 → <b>Settings → System</b>에 GPU 이름과 메모리 용량이 표시되면 준비된 것입니다.</p>
     <p>NVIDIA 제어판 → 3D 설정 관리 → <b>CUDA - Sysmem Fallback Policy</b>를 <b>Prefer No Sysmem Fallback</b>으로 두면, VRAM이 넘칠 때 드라이버가 몰래 시스템 메모리를 쓰면서 갑자기 느려지는 현상을 막을 수 있습니다. 넘치는 부분은 Unsloth가 직접 시스템 RAM으로 나눠 올립니다 <span class="badge est">추정</span>.</p></div>
-   <div class="drv" data-d="amd" hidden><p>AMD Software: Adrenalin Edition 최신 버전을 설치하십시오. Unsloth 설치 스크립트가 ROCm을 자동으로 감지하고 GPU 구조에 맞는 구성 요소를 받습니다. 설치 로그에 ROCm 감지 메시지가 나오는지 확인하십시오.</p>
+   <div class="drv" data-d="amd" hidden><p>AMD Software: Adrenalin Edition 최신 버전을 설치하십시오. Unsloth가 처음 실행될 때 ROCm을 자동으로 감지하고 GPU 구조에 맞는 구성 요소를 받습니다. 설치가 끝나면 <b>Settings → System</b>에 Radeon GPU가 표시되는지 확인하십시오.</p>
     <ul><li>Windows 정식 지원: Radeon RX 9000(RDNA 4), RX 7000(RDNA 3), Ryzen AI 300·Ryzen AI Max(RDNA 3.5)</li><li>RX 6000(RDNA 2)은 제한 지원이며 Linux에서만 동작합니다.</li><li>AMD는 가장 넓은 지원을 위해 Linux를 권장합니다.</li></ul></div>
    <div class="drv" data-d="apu" hidden><p>Ryzen AI Max는 CPU와 GPU가 메모리 하나를 나눠 씁니다. GPU가 쓸 몫을 미리 정해야 큰 모델이 GPU에 올라갑니다.</p>
     <ul><li>AMD Software: Adrenalin Edition(26.10.1 이상) → 성능 → 튜닝 → 시스템 → Variable Graphics Memory를 Custom으로 바꾸십시오.</li><li>128GB 구성은 96GB, 192GB 구성은 160GB까지 GPU에 줄 수 있습니다. 일부 휴대용 128GB 제품은 64GB로 제한됩니다.</li><li>설정은 재시동한 뒤에 적용됩니다.</li><li>XDNA 2 NPU도 쓸 수 있습니다. Model hub 필터에서 NPU를 고르고 Enable NPU를 누른 뒤 NPU용 모델을 받으십시오.</li></ul></div>
   </div>
-  <div class="step wide"><h3>저장 공간 확보</h3><p>LLM에 20~60GB, 이미지 모델에 10~20GB, 영상 모델에 수십 GB가 필요합니다. NVMe SSD에 200GB 이상 비워 두기를 권장합니다 <span class="badge est">추정</span>. 받은 모델은 <code>C:\Users\&lt;사용자&gt;\.cache\huggingface\hub\</code>에, 대화 기록은 <code>%USERPROFILE%\.unsloth\studio</code>에 저장됩니다. C 드라이브가 부족하면 모델 저장 위치를 다른 드라이브로 옮기고 앱을 다시 실행하십시오.</p>
-   <div class="code"><pre><code>setx HF_HOME "D:\huggingface"</code></pre></div></div>
+  <div class="step"><h3>모델 받기</h3><p>화면 위쪽의 <b>Select model</b>을 누르거나 <b>Model hub</b> 탭을 여십시오. 검색창에 <b id="gName">Qwen4-35B-A3B</b>를 입력하고 GGUF 버전을 고른 뒤, 양자화 목록에서 <b id="gQ">UD-Q4_K_XL</b>을 골라 내려받습니다. 권장 양자화는 위 메모리 분할에서 고른 구성에 따라 바뀝니다.</p></div>
+  <div class="step"><h3>모델 불러오기와 컨텍스트 설정</h3><p>내려받은 모델을 Select model에서 골라 불러오십시오. 화면 오른쪽 패널에서 <b>Context length</b>를 <b id="gC">131072</b>로 바꾸고, 패널 아래쪽에서 모델을 다시 불러오면 적용됩니다. 기본값은 약 4K 토큰이어서 에이전트로 쓰기에는 짧습니다.</p></div>
+  <details class="step wide adv"><summary>명령어로 설치하기 (선택)</summary><p>브라우저에서 쓰는 Studio 버전을 PowerShell로 설치할 수도 있습니다. 같은 명령으로 업데이트도 됩니다.</p>
+   <div class="code"><pre><code>irm https://unsloth.ai/install.ps1 | iex
+# 또는
+winget install --id UnslothAI.Unsloth -e
+
+unsloth studio      # 브라우저에서 http://localhost:8888</code></pre></div></details>
  </div>
 </div></section>
 
@@ -359,7 +376,7 @@ unsloth studio      # 브라우저에서 http://localhost:8888</code></pre></div
  <div>
   <span class="eyebrow">필수 설정</span>
   <h2>컨텍스트와 샘플링 설정</h2>
-  <p>기본 컨텍스트가 4096 토큰이어서 에이전트로 쓰면 앞의 내용을 금방 잊습니다. VRAM 여유에 맞춰 32K~128K로 늘리고, 도구 호출 자동 복구(Self-healing tool calls)를 켜십시오.</p>
+  <p>기본 컨텍스트가 약 4K 토큰이어서 에이전트로 쓰면 앞의 내용을 금방 잊습니다. 채팅 화면 오른쪽 패널에서 Context length를 VRAM 여유에 맞춰 32K~128K로 늘리고, 도구 호출 자동 복구(Self-healing tool calls)를 켜십시오. 아래 샘플링 값도 같은 패널에서 바꿉니다.</p>
   <div class="seg-group" role="group" aria-label="샘플링 모드" style="margin-bottom:16px"><button id="mT" aria-pressed="true">Thinking · 에이전트</button><button id="mF" aria-pressed="false">Non-thinking · 대화</button></div>
   <div class="tbl scroll"><table><thead><tr><th>temperature</th><th>top_p</th><th>top_k</th><th>min_p</th><th>presence</th></tr></thead><tbody><tr id="samp"></tr></tbody></table></div>
   <p style="margin-top:16px">값을 비워 두면 Unsloth가 모델별 권장값을 자동으로 적용합니다. IQ1·IQ2처럼 아주 작은 양자화는 min_p 0.01, presence_penalty 1.5가 권장값입니다.</p>
@@ -370,7 +387,15 @@ unsloth studio      # 브라우저에서 http://localhost:8888</code></pre></div
  <div>
   <span class="eyebrow">04 · API</span>
   <h2>로컬 API 사용</h2>
-  <p>Settings → API에서 키를 만들면 <code>http://localhost:8888/v1</code>이 OpenAI 호환 서버가 됩니다. Anthropic 형식(<code>/v1/messages</code>)도 지원하므로 Claude Code를 그대로 연결할 수 있습니다. 아래는 PowerShell 예시입니다.</p>
+  <p>API 키를 만들면 <code>http://localhost:8888/v1</code>이 OpenAI 호환 서버가 됩니다. Anthropic 형식(<code>/v1/messages</code>)도 지원하므로 Claude Code 같은 다른 프로그램을 그대로 연결할 수 있습니다.</p>
+  <ol class="gui">
+   <li>왼쪽 아래 아바타를 눌러 <b>Settings</b>를 엽니다.</li>
+   <li><b>API</b>(지구본 아이콘)를 고릅니다.</li>
+   <li>키 이름을 입력하고, 필요하면 만료일을 정한 뒤 <b>Create</b>를 누릅니다.</li>
+   <li>표시된 키(<code>sk-unsloth-...</code>)를 복사해 안전한 곳에 보관하십시오. 앱은 키를 다시 보여 주지 않습니다.</li>
+  </ol>
+  <p>다른 프로그램에는 주소 <code>http://localhost:8888/v1</code>, API 키, 모델 ID를 입력합니다. 모델 ID는 불러온 모델의 이름입니다.</p>
+  <details class="adv"><summary>명령어로 확인하기 (선택)</summary>
   <div class="code"><pre><code>$env:UNSLOTH_API_KEY = "sk-unsloth-..."
 $h = @{ Authorization = "Bearer $env:UNSLOTH_API_KEY" }
 Invoke-RestMethod http://localhost:8888/v1/models -Headers $h
@@ -380,7 +405,7 @@ $body = @{ model = "모델ID"; messages = @(
 Invoke-RestMethod http://localhost:8888/v1/chat/completions `
   -Method Post -Headers $h -ContentType "application/json; charset=utf-8" `
   -Body ([Text.Encoding]::UTF8.GetBytes($body))</code></pre></div>
-  <p>모델 ID에는 <code>/v1/models</code> 응답의 <code>id</code> 값을 그대로 쓰십시오. 한글이 깨지지 않도록 본문을 UTF-8 바이트로 보냅니다.</p>
+  <p>모델 ID에는 <code>/v1/models</code> 응답의 <code>id</code> 값을 그대로 쓰십시오. 한글이 깨지지 않도록 본문을 UTF-8 바이트로 보냅니다.</p></details>
  </div>
  <div>
   <span class="eyebrow">주요 엔드포인트</span>
@@ -391,7 +416,7 @@ Invoke-RestMethod http://localhost:8888/v1/chat/completions `
    <div><code>/v1/videos</code><span>영상 생성 작업, 상태 조회, 내려받기</span></div>
    <div><code>/v1/audio/speech</code><span>음성 합성 (전사와 번역도 지원)</span></div>
   </div>
-  <p style="margin-top:24px">다른 기기에서 쓰려면 <code>unsloth studio --secure</code>로 Cloudflare HTTPS 주소를 엽니다. 이때는 <code>stream:false</code>로 요청하고 강한 비밀번호를 쓰십시오. 같은 네트워크에서만 쓸 때는 <code>-H 0.0.0.0</code>을 붙이며, Windows Defender 방화벽이 묻는 접근 허용은 개인 네트워크에만 체크하십시오 <span class="badge est">추정</span>.</p>
+  <p style="margin-top:24px">같은 네트워크의 다른 기기에서 쓰려면 Settings의 <b>LAN access</b> 카드에서 <b>Start</b>를 누르십시오. Windows Defender 방화벽이 접근 허용을 물으면 개인 네트워크에만 체크하십시오 <span class="badge est">추정</span>. 외부에서 쓰려면 원격 접속(Cloudflare HTTPS 주소)을 켜고, 강한 비밀번호를 쓰십시오.</p>
  </div>
 </div></section>
 
@@ -399,11 +424,18 @@ Invoke-RestMethod http://localhost:8888/v1/chat/completions `
  <div>
   <span class="eyebrow">05 · 에이전트</span>
   <h2>용도별 에이전트 연결</h2>
-  <p>Unsloth에서 모델을 불러온 뒤 프로젝트 폴더에서 <code>unsloth start</code>를 실행하면, 공급자, 모델, 컨텍스트 설정을 자동으로 채운 별도 환경에서 에이전트가 실행됩니다. 기존 설정은 바뀌지 않습니다.</p>
+  <p>가벼운 일은 Unsloth 채팅 화면에서 바로 처리합니다. 장기 작업이나 코딩에는 외부 에이전트를 연결합니다.</p>
+  <ol class="gui">
+   <li>Unsloth에서 모델을 불러옵니다.</li>
+   <li>왼쪽 아래 아바타 → <b>Settings → Agents</b>를 엽니다.</li>
+   <li>쓸 에이전트를 고르면 앱이 모델, 컨텍스트 설정을 채운 실행 명령을 만들어 줍니다.</li>
+   <li>명령을 복사해, 작업할 폴더에서 연 PowerShell(폴더 빈 곳에서 마우스 오른쪽 → 터미널에서 열기)에 붙여 넣고 Enter를 누릅니다.</li>
+  </ol>
+  <p>에이전트는 기존 설정을 바꾸지 않는 별도 환경에서 실행됩니다. 아래에서 용도를 고르면 앱이 만들어 주는 명령과 같은 형태로 보여 드립니다.</p>
   <div class="cards" id="agents" role="group" aria-label="용도"></div>
   <div class="code"><pre><code id="agCmd"></code></pre></div>
   <p id="agNote"></p>
-  <p style="font-size:14px;color:var(--muted)">PowerShell에서는 줄 끝의 <code>`</code>(백틱)으로 명령을 이어 씁니다. Hermes와 OpenClaw의 Windows 기본 실행 여부는 실기기에서 확인이 필요합니다. 실행되지 않으면 WSL2(Ubuntu)에 설치해 같은 명령을 쓰십시오 <span class="badge est">추정</span>.</p>
+  <p style="font-size:14px;color:var(--muted)">Hermes와 OpenClaw의 Windows 기본 실행 여부는 실기기에서 확인이 필요합니다. 실행되지 않으면 WSL2(Ubuntu)에 설치해 같은 명령을 쓰십시오 <span class="badge est">추정</span>.</p>
  </div>
  <div>
   <span class="eyebrow">전체 구조</span>
@@ -414,28 +446,33 @@ Invoke-RestMethod http://localhost:8888/v1/chat/completions `
   </div>
   <h3 style="margin-top:32px">Unsloth 채팅의 기본 도구</h3>
   <ul>
-   <li>채팅 도구 막대에서 코드 실행, 웹 검색, 도구 호출 자동 복구를 켭니다.</li>
-   <li>로컬 폴더를 연결하면 파일 변경이 자동으로 반영되는 RAG로 쓸 수 있습니다.</li>
-   <li>MCP 버튼에는 Context7, Exa, Hugging Face가 기본으로 들어 있습니다. Exa를 켜면 기본 검색 도구는 꺼집니다.</li>
+   <li>채팅 입력창 위 도구 막대에서 Thinking과 Web search를 켜고 끕니다. 코드 실행과 도구 호출 자동 복구(Self-healing tool calls)도 여기서 켭니다.</li>
+   <li>입력창의 <b>+</b> 메뉴에서 Browser Use를 켜면 웹 페이지를 직접 조작합니다.</li>
+   <li><b>Add folder</b>로 로컬 폴더를 연결하면 30초마다 변경을 반영하는 RAG로 쓸 수 있습니다. 원본 파일은 바뀌지 않습니다.</li>
+   <li>도구 막대의 <b>MCP</b>에는 Context7, Exa, Hugging Face가 기본으로 들어 있습니다. Exa를 켜면 기본 검색 도구는 꺼집니다.</li>
   </ul>
  </div>
 </div></section>
 
 <section class="band" id="media"><div class="wrap">
  <span class="eyebrow">06 · 이미지·영상</span>
- <h2>이미지·영상 생성 도구 연결</h2>
- <p class="lead">Unsloth의 이미지·영상 API를 MCP 도구 4개(<code>generate_image</code>, <code>generate_video</code>, <code>video_status</code>, <code>list_models</code>)로 감싼 서버 unsloth-media-mcp를 함께 제공합니다. 결과물은 <code>%USERPROFILE%\UnslothMedia</code>에 저장됩니다.</p>
+ <h2>이미지·영상 생성</h2>
+ <p class="lead">이미지와 영상은 앱의 Images, Video 화면에서 바로 만들 수 있습니다. 에이전트가 대화 중에 이미지·영상을 만들게 하려면 MCP 서버 unsloth-media-mcp를 추가로 연결합니다.</p>
  <div class="steps">
-  <div class="step"><h3>Unsloth 준비</h3><p>Settings → API에서 키를 만들고 Switch image and video model by request를 켜십시오. 요청이 들어올 때 필요한 모델만 올리므로 VRAM을 아낄 수 있습니다. Images, Video 화면에서 쓸 모델을 미리 받아 두십시오.</p></div>
-  <div class="step"><h3>서버 설치와 실행</h3><p>Python 3.11 이상이 필요합니다.</p>
+  <div class="step"><h3>앱에서 직접 만들기</h3><p><b>Images</b> 또는 <b>Video</b> 화면에서 쓸 모델(예: FLUX.2 Klein 4B, Wan 2.2)을 내려받고, 프롬프트를 입력해 생성하십시오. 이미지 변환, 부분 수정, 확장, 업스케일도 같은 화면에서 합니다.</p>
+   <p>Settings → API에서 <b>Switch image and video model by request</b>를 켜 두면, 요청이 들어올 때 필요한 모델만 올리므로 VRAM을 아낄 수 있습니다.</p></div>
+  <div class="step"><h3>에이전트에 MCP 도구 추가</h3><p>도구 막대의 <b>MCP</b> → <b>Add custom MCP</b>를 누르고 다음과 같이 입력하십시오.</p>
+   <ul><li>Display name: <code>unsloth-media</code></li><li>URL: <code>http://127.0.0.1:7090/mcp</code></li></ul>
+   <p><b>Test connection</b>이 성공하면 <b>Add server</b>를 누릅니다. 목록에서 서버 스위치와 <b>Use MCP Servers</b> 스위치가 모두 켜져 있는지 확인하십시오. 결과물은 <code>%USERPROFILE%\UnslothMedia</code>에 저장됩니다.</p></div>
+  <details class="step wide adv"><summary>MCP 서버 실행 방법 (명령어, 선택)</summary><p>위 URL로 연결하려면 서버가 먼저 실행 중이어야 합니다. Python 3.11 이상을 설치한 뒤 PowerShell에서 한 번 설치하고, 쓸 때마다 마지막 줄로 실행하십시오. 도구는 <code>generate_image</code>, <code>generate_video</code>, <code>video_status</code>, <code>list_models</code> 4개입니다.</p>
    <div class="code"><pre><code>py -m venv $HOME\.venvs\unsloth-media
 &amp; $HOME\.venvs\unsloth-media\Scripts\pip install "mcp&gt;=1.20" httpx
 $env:UNSLOTH_API_KEY = "sk-unsloth-..."
-&amp; $HOME\.venvs\unsloth-media\Scripts\python server.py --http 7090</code></pre></div></div>
-  <div class="step wide"><h3>에이전트 등록</h3><p>Unsloth 채팅: MCP → Add custom MCP → URL <code>http://127.0.0.1:7090/mcp</code> → Test connection → Add server 순서로 진행하십시오.</p><p>Claude Code:</p>
+&amp; $HOME\.venvs\unsloth-media\Scripts\python server.py --http 7090</code></pre></div>
+   <p>Claude Code에 등록할 때:</p>
    <div class="code"><pre><code>claude mcp add unsloth-media -e UNSLOTH_API_KEY=$env:UNSLOTH_API_KEY `
   -- $HOME\.venvs\unsloth-media\Scripts\python.exe C:\경로\server.py</code></pre></div>
-   <p>Hermes와 OpenClaw는 각 에이전트의 MCP 설정에 같은 명령을 stdio 서버로 등록합니다 <span class="badge est">추정</span>.</p></div>
+   <p>Hermes와 OpenClaw는 각 에이전트의 MCP 설정에 같은 명령을 stdio 서버로 등록합니다 <span class="badge est">추정</span>.</p></details>
  </div>
 </div></section>
 
@@ -467,14 +504,14 @@ $env:UNSLOTH_API_KEY = "sk-unsloth-..."
  <div>
   <span class="eyebrow">07 · QnA</span>
   <h2>QnA</h2>
-  <details open><summary>대화가 앞의 내용을 금방 잊습니다</summary><p>컨텍스트 길이가 기본값 4096인지 확인하고 VRAM 여유에 맞춰 32K 이상으로 늘리십시오.</p></details>
+  <details open><summary>대화가 앞의 내용을 금방 잊습니다</summary><p>오른쪽 패널의 Context length가 기본값(약 4K)인지 확인하고 VRAM 여유에 맞춰 32K 이상으로 늘리십시오.</p></details>
   <details><summary>생성 속도가 갑자기 느려집니다</summary><p>작업 관리자 → 성능 → GPU에서 "공유 GPU 메모리" 사용량이 늘었다면 VRAM이 넘친 것입니다. 컨텍스트를 줄이거나 더 작은 양자화 버전을 고르고, NVIDIA는 Sysmem Fallback Policy를 Prefer No Sysmem Fallback으로 바꾸십시오.</p></details>
   <details><summary>같은 말을 반복합니다</summary><p>더 큰 양자화 버전으로 바꾸거나 presence_penalty를 1.5로 설정하십시오. 아주 작은 양자화에서 자주 생깁니다.</p></details>
-  <details><summary>nvidia-smi가 실행되지 않습니다</summary><p>드라이버가 제대로 설치되지 않은 상태입니다. NVIDIA 드라이버를 다시 설치하고 재시동하십시오.</p></details>
-  <details><summary>AMD GPU를 인식하지 못합니다</summary><p>RX 7000(RDNA 3) 이상인지, Adrenalin이 최신인지 확인하고 설치 명령을 다시 실행해 ROCm 감지 메시지를 확인하십시오. RX 6000 이하는 Windows에서 지원하지 않습니다.</p></details>
+  <details><summary>Settings → System에 GPU가 보이지 않습니다</summary><p>드라이버가 제대로 설치되지 않은 상태입니다. NVIDIA App이나 AMD Software에서 드라이버를 다시 설치하고 재시동한 뒤 앱을 다시 실행하십시오.</p></details>
+  <details><summary>AMD GPU를 인식하지 못합니다</summary><p>RX 7000(RDNA 3) 이상인지, Adrenalin이 최신인지 확인한 뒤 Unsloth 앱을 다시 설치하십시오. RX 6000 이하는 Windows에서 지원하지 않습니다.</p></details>
   <details><summary>Ryzen AI Max에서 큰 모델이 GPU에 올라가지 않습니다</summary><p>Variable Graphics Memory를 바꾼 뒤 재시동했는지 확인하십시오. 재시동 전에는 이전 값이 그대로 적용됩니다.</p></details>
-  <details><summary>로컬 명령 MCP가 차단됩니다</summary><p>원격·LAN 접속을 켜면 stdio MCP가 차단됩니다. 서버를 127.0.0.1에 HTTP로 띄우고 URL로 추가하십시오. <code>UNSLOTH_STUDIO_ALLOW_STDIO_MCP=1</code>은 네트워크로 로그인한 누구나 PC에서 프로그램을 실행할 수 있게 하므로 피하십시오.</p></details>
-  <details><summary>C 드라이브 공간이 부족합니다</summary><p><code>HF_HOME</code>으로 모델 저장 위치를 다른 드라이브로 옮기고 앱을 다시 실행하십시오. 이미 받은 모델은 폴더째 옮기면 다시 받지 않아도 됩니다.</p></details>
+  <details><summary>로컬 명령 MCP가 차단됩니다</summary><p>LAN access나 원격 접속을 켜면 로컬 명령으로 실행하는 MCP가 차단됩니다. 서버를 127.0.0.1에 HTTP로 띄우고 URL로 추가하십시오. <code>UNSLOTH_STUDIO_ALLOW_STDIO_MCP=1</code>은 네트워크로 로그인한 누구나 PC에서 프로그램을 실행할 수 있게 하므로 피하십시오.</p></details>
+  <details><summary>C 드라이브 공간이 부족합니다</summary><p>계정의 환경 변수 편집에서 <code>HF_HOME</code>을 추가해 모델 저장 위치를 다른 드라이브로 옮기고 앱을 다시 실행하십시오. 이미 받은 모델은 폴더째 옮기면 다시 받지 않아도 됩니다.</p></details>
  </div>
  <div>
   <span class="eyebrow">안전 수칙</span>
@@ -483,7 +520,7 @@ $env:UNSLOTH_API_KEY = "sk-unsloth-..."
    <li>신뢰할 수 있는 MCP 서버만 연결하십시오.</li>
    <li>웹 검색과 MCP를 함께 쓰면 웹 페이지에 숨은 지시가 도구 호출을 일으킬 수 있습니다. 파일 삭제나 전송 같은 민감한 도구는 사람의 확인을 거치도록 두십시오.</li>
    <li><code>--yolo</code>(확인 없이 실행)는 기본으로 쓰지 마십시오.</li>
-   <li>PowerShell에서 <code>irm ... | iex</code>는 내려받은 스크립트를 바로 실행합니다. 주소가 <code>unsloth.ai</code>인지 확인하고 실행하십시오.</li>
+   <li>설치 파일은 <code>unsloth.ai</code>에서만 받으십시오. 명령어로 설치할 때 쓰는 <code>irm ... | iex</code>는 내려받은 스크립트를 바로 실행하므로 주소를 꼭 확인하십시오.</li>
    <li>1조 파라미터급 상용 최상위 모델(Kimi, Mistral Large 4, DeepSeek V4 Pro)은 4bit 파일만 600GB를 넘으므로 개인 PC에 올릴 수 없습니다. 그 아래 단계인 GLM-5.3-Flash(4bit 약 201GB)는 VRAM과 RAM을 합쳐 256GB 이상인 구성에서 RAM 오프로드로 실행할 수 있습니다 <span class="badge est">추정</span>.</li>
   </ul>
  </div>
@@ -586,6 +623,9 @@ function niceName(o){return String(o[0]).startsWith('c-')?o[1]:o[1].replace(/ Q8
 function renderExtras(){
  const l=opt('llm',sel.llm),im=opt('img',sel.img),vd=opt('vid',sel.vid);
  $('bLLM').textContent=niceName(l);$('hLlm').textContent=niceName(l);
+ const cust=String(l[0]).startsWith('c-'),rep=repoOf().replace(/^unsloth\//,'').replace(/-GGUF$/,''),qv=VAR[sel.llm]||(cust?'모델 카드 권장 버전':(sel.llm==='oss'?'MXFP4':'UD-Q4_K_XL'));
+ $('gName').textContent=rep;$('gQ').textContent=qv;$('gC').textContent=CTX[sel.ctx]||65536;
+ $('hSel').textContent=rep+' · '+qv;$('hSel2').textContent=rep+' '+qv;$('hCtx').textContent=(CTX[sel.ctx]||65536).toLocaleString('ko-KR');
  $('bMedia').textContent=[im,vd].map(o=>o[0]==='none'?'요청 시 로드':o[1]).join(' · ');
  $('bBack').textContent=dev.t==='nv'?'CUDA':'ROCm';
  for(const id of ['modelRows','licRows'])for(const tr of [...$(id).querySelectorAll('tr.cx')])tr.remove();
