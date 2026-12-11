@@ -9,3 +9,7 @@ Unsloth Desktop을 기반으로 Windows PC(NVIDIA GeForce·RTX PRO, AMD Radeon, 
 `index.html` 한 파일로 동작하며, GitHub Pages로 공개합니다. Apple Silicon 맥용은 [맥 버전](https://eigenvector99.github.io/mac-local-ai-guide/)을 참고하십시오.
 
 2026년 12월 11일 기준으로 작성했습니다.
+
+## 저작권
+
+© 2026 cosmosu. 본 가이드라인의 글과 구성에 대한 저작권은 cosmosu에 있습니다. 앱 화면 이미지의 저작권은 각 이미지 아래에 표시한 출처에 있습니다.
