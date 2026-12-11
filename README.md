@@ -1,4 +1,4 @@
-# Windows PC에서 로컬 AI 에이전트 구축하기
+# Windows PC에서 로컬 AI 구축하기
 
 Unsloth Desktop을 기반으로 Windows PC(NVIDIA GeForce·RTX PRO, AMD Radeon, Ryzen AI Max)에서 LLM, 이미지·영상 생성, 에이전트를 설치하고 연결하는 방법을 안내하는 인터랙티브 가이드입니다.
 
